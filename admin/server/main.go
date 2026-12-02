@@ -114,24 +114,24 @@ type TranslateResponse struct {
 }
 
 type TranslationMismatch struct {
-	ID        string `json:"id"`
-	NamePt    string `json:"name_pt"`
-	NameEn    string `json:"name_en"`
-	Field     string `json:"field"`
-	ValuePt   string `json:"value_pt"`
-	ValueEn   string `json:"value_en"`
-	Severity  string `json:"severity"`
-	Message   string `json:"message"`
+	ID       string `json:"id"`
+	NamePt   string `json:"name_pt"`
+	NameEn   string `json:"name_en"`
+	Field    string `json:"field"`
+	ValuePt  string `json:"value_pt"`
+	ValueEn  string `json:"value_en"`
+	Severity string `json:"severity"`
+	Message  string `json:"message"`
 }
 
 type TranslationAuditReport struct {
-	Languages       []string              `json:"languages"`
-	Counts          map[string]int        `json:"counts"`
-	MissingInEn     []string              `json:"missing_in_en"`
-	MissingInPt     []string              `json:"missing_in_pt"`
-	StepMismatches  []TranslationMismatch `json:"step_mismatches"`
-	ImageMismatches []TranslationMismatch `json:"image_mismatches"`
-	TotalDiscrepancies int                `json:"total_discrepancies"`
+	Languages          []string              `json:"languages"`
+	Counts             map[string]int        `json:"counts"`
+	MissingInEn        []string              `json:"missing_in_en"`
+	MissingInPt        []string              `json:"missing_in_pt"`
+	StepMismatches     []TranslationMismatch `json:"step_mismatches"`
+	ImageMismatches    []TranslationMismatch `json:"image_mismatches"`
+	TotalDiscrepancies int                   `json:"total_discrepancies"`
 }
 
 func enableCORS(next http.HandlerFunc) http.HandlerFunc {
@@ -1422,10 +1422,31 @@ func handleServeImages(baseDir string) http.HandlerFunc {
 	}
 }
 
+func handleServeNotificationsRaw(baseDir string) http.HandlerFunc {
+	return func(w http.ResponseWriter, r *http.Request) {
+		relPath := strings.TrimPrefix(r.URL.Path, "/database/notifications/")
+		relPath = filepath.Clean(relPath)
+
+		if strings.HasPrefix(relPath, "..") {
+			http.NotFound(w, r)
+			return
+		}
+
+		targetFile := filepath.Join(baseDir, "database", "notifications", relPath)
+		if info, err := os.Stat(targetFile); err == nil && !info.IsDir() {
+			w.Header().Set("Content-Type", "application/json; charset=utf-8")
+			http.ServeFile(w, r, targetFile)
+			return
+		}
+
+		http.NotFound(w, r)
+	}
+}
+
 func handleSPA(staticDir string) http.HandlerFunc {
 	fs := http.FileServer(http.Dir(staticDir))
 	return func(w http.ResponseWriter, r *http.Request) {
-		if strings.HasPrefix(r.URL.Path, "/api/") || strings.HasPrefix(r.URL.Path, "/images/") {
+		if strings.HasPrefix(r.URL.Path, "/api/") || strings.HasPrefix(r.URL.Path, "/images/") || strings.HasPrefix(r.URL.Path, "/database/notifications/") {
 			http.NotFound(w, r)
 			return
 		}
@@ -1493,6 +1514,7 @@ func main() {
 	mux.HandleFunc("/api/upload-image", enableCORS(handleUploadImage(baseDir)))
 	mux.HandleFunc("/api/build", enableCORS(handleBuild(baseDir)))
 	mux.HandleFunc("/images/", enableCORS(handleServeImages(baseDir)))
+	mux.HandleFunc("/database/notifications/", enableCORS(handleServeNotificationsRaw(baseDir)))
 	mux.HandleFunc("/", handleSPA(staticDir))
 
 	addr := fmt.Sprintf("0.0.0.0:%s", port)
