@@ -1,6 +1,11 @@
 {
   "last_modified": "2026-11-10T22:29:51.368910-04:00",
   "last_modified_group": [
-    "comeback_missed_days"
+    "comeback_missed_days",
+    "in_workout_performance",
+    "muscle_evolution_balance",
+    "post_workout",
+    "streak_consistency",
+    "workout_call"
   ]
 }
