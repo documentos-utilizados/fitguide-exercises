@@ -21,21 +21,21 @@
       ]
     },
     {
-      "id": "EVOLUTION_VOLUME_MILESTONE",
-      "title": "Lifetime Volume Milestone",
+      "id": "EVOLUTION_WORKOUTS_MILESTONE",
+      "title": "Workout Milestone",
       "messages": [
-        "Historic milestone: You have lifted over %1$s kg in total volume on FitGuide!",
-        "New milestone reached: %1$s kg of total cumulative volume across your workouts!",
-        "%1$s kg accumulated, bestie! You've basically lifted a whole moving truck!",
-        "Over %1$s kg lifted! Pure grit and power, take a bow!",
-        "%1$s kg total! You could start charging freight fees for moving this much iron!",
-        "Legendary %1$s kg milestone! You are officially a human forklift!",
-        "%1$s kg lifted through pure hustle! Imagine if you had quit back then?",
-        "Hit %1$s kg in total volume! Not even the Hulk moved this much iron!",
-        "%1$s kg accumulated! Every single kilo has sweat and zero excuses in it!",
-        "Surpassed %1$s kg! Add it all up and you've lifted an entire building!",
-        "Respect the %1$s kg milestone! That's consistency turned into tons of iron!",
-        "%1$s kg in the books! Your past self is giving you a standing ovation right now!"
+        "Historic milestone: You have completed %1$d workouts on FitGuide!",
+        "New milestone reached: %1$d completed workouts on your fitness journey!",
+        "%1$d workouts in the books, bestie! You practically own a VIP spot at the gym!",
+        "Hit %1$d completed workouts! Pure grit and consistency, take a bow!",
+        "%1$d workouts total! At this point the front desk owes you a trophy!",
+        "Legendary %1$d-workout milestone! Excuses don't even stand a chance anymore!",
+        "%1$d workouts crushed through pure hustle! Imagine if you had quit back then?",
+        "Reached %1$d completed workouts! That's not luck, that's pure discipline!",
+        "%1$d workouts logged! Every single session has sweat and zero excuses in it!",
+        "Surpassed %1$d workouts! Your future self is already thanking you!",
+        "Respect the %1$d-workout milestone! That's habit turned into real results!",
+        "%1$d workouts done! Your past self is giving you a standing ovation right now!"
       ]
     },
     {

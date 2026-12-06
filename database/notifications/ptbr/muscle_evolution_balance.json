@@ -21,21 +21,21 @@
       ]
     },
     {
-      "id": "EVOLUTION_VOLUME_MILESTONE",
-      "title": "Marco Histórico de Volume",
+      "id": "EVOLUTION_WORKOUTS_MILESTONE",
+      "title": "Marco Histórico de Treinos",
       "messages": [
-        "Marca histórica: Você já levantou mais de %1$s kg acumulados no FitGuide!",
-        "Novo marco alcançado: %1$s kg de volume total acumulado nos seus treinos!",
-        "%1$s kg acumulados, mona! Você já levantou praticamente um caminhão de mudança!",
-        "Passou de %1$s kg levantados! Haja coluna e disposição, que orgulho!",
-        "%1$s kg no total! Já pode cobrar frete de tanto peso que você carrega!",
-        "Marca lendária de %1$s kg! Você literalmente virou uma empilhadeira humana!",
-        "%1$s kg levantados na raça! Imagina se você tivesse desistido lá atrás?",
-        "Bateu %1$s kg de volume total! Nem o Hulk carregou tanto ferro assim!",
-        "%1$s kg acumulados! Cada quilo aí tem uma gota de suor e zero mimimi!",
-        "Ultrapassou %1$s kg! Se somar tudo, você já levantou um prédio inteiro!",
-        "Respeita os %1$s kg acumulados! Isso é consistência transformada em tonelada!",
-        "%1$s kg na conta! Seu eu do passado tá aplaudindo de pé agora!"
+        "Marca histórica: Você já completou %1$d treinos no FitGuide!",
+        "Novo marco alcançado: %1$d treinos concluídos na sua jornada!",
+        "%1$d treinos na conta, mona! Você já virou sócio(a) honorário(a) da academia!",
+        "Passou de %1$d treinos concluídos! Que disciplina absurda, que orgulho!",
+        "%1$d treinos no total! Já pode pedir placa comemorativa na catraca!",
+        "Marca lendária de %1$d treinos! A preguiça nem tenta discutir com você mais!",
+        "%1$d treinos pagos na raça! Imagina se você tivesse desistido lá atrás?",
+        "Bateu %1$d treinos concluídos! Isso não é sorte, é constância pura!",
+        "%1$d treinos acumulados! Cada sessão aí teve suor e zero desculpa!",
+        "Ultrapassou %1$d treinos! Seu futuro eu já está agradecendo de pé!",
+        "Respeita esses %1$d treinos concluídos! Isso é hábito transformado em resultado!",
+        "%1$d treinos no bolso! Seu eu do passado tá aplaudindo de pé agora!"
       ]
     },
     {

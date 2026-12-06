@@ -87,7 +87,7 @@ Arquivo in_workout_performance.json:
 
 Arquivo muscle_evolution_balance.json:
   EVOLUTION_NEGLECTED_MUSCLE: %1$d (dias sem treinar o musculo), %2$s (nome localizado do musculo)
-  EVOLUTION_VOLUME_MILESTONE: %1$s (marco de volume acumulado em kg)
+  EVOLUTION_WORKOUTS_MILESTONE: %1$d (marco de treinos concluidos acumulados)
   EVOLUTION_HEALTH_BENEFIT: %1$s (nome localizado do musculo), %2$s (descricao localizada do beneficio)
 
 Arquivo post_workout.json:
@@ -193,7 +193,7 @@ exercises (Array de objetos RawWorkoutExercise):
   images (Array de Strings): caminhos relativos das imagens
   sets (Int): numero de series (padrao 4)
   reps (String): faixa de repeticoes (padrao "10-12")
-  weight_kg (Double): carga padrao em kg (padrao 0.0)
+  weight_kg (Double): carga sugerida em kg no JSON (ignorada pelo app na importacao de seeds, iniciando em 0.0)
   rest_time_seconds (Int): descanso em segundos (padrao 60)
   is_time_based (Boolean): se e baseado em tempo (padrao false)
   time_seconds (Int): duracao em segundos quando is_time_based for true (padrao 0)
